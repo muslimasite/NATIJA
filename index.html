@@ -6,6 +6,12 @@
 <title>Тренажёр слов NATIJA</title>
 <meta name="claude:search" content="Тренажёр арабских слов по первому тому учебника «Аль-Арабийя байна йадайк» для школы NATIJA: 16 глав с карточками, проверкой, играми «Найди пару», «Наоборот», «Блиц» и «Мемори». Прогресс, слово дня и цель на день сохраняются в телефоне. Яркий оранжевый дизайн с логотипом школы и каллиграфией.">
 <meta name="theme-color" content="#FFF6EE">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NATIJA">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600&family=Amiri&display=swap" rel="stylesheet">
@@ -188,6 +194,14 @@ button:focus-visible,input:focus-visible{outline:3px solid #F0592A66;outline-off
 .logo{display:block;height:64px;margin:0 auto}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:14px;font-size:13px;font-weight:700;z-index:9;max-width:90%;text-align:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.school{margin:16px 16px 0;background:#fff;border:2px solid var(--line);border-radius:28px;padding:18px 18px 16px}
+.school small{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--acc)}
+.school b{display:block;font-size:17px;font-weight:800;margin-top:4px;color:var(--ink)}
+.school p{font-size:13px;color:var(--mut);margin:6px 0 12px;line-height:1.4;font-weight:600}
+.school .row{display:flex;gap:8px}
+.school a{flex:1;text-align:center;padding:12px 8px;border-radius:22px;font-weight:800;font-size:13.5px;text-decoration:none;background:var(--acc);color:#fff}
+.school a.l{background:var(--soft2);color:var(--acc)}
 </style>
 </head>
 <body>
@@ -310,6 +324,7 @@ function vHome(){
    <div class="tile goal">${ring(g/GOAL,74,8,'#F0592A','#FBE7D9',`<text x="37" y="43" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="17" fill="#4B423D">${g}/${GOAL}</text>`)}<div class="t">${g>=GOAL?'Цель выполнена ✓':'Цель на день'}</div><div class="s">верных ответов</div></div></div>
   <div class="sec"><h3>Главы</h3><span>пройдено ${np} из 16</span></div>
   ${CH.map((c,i)=>{const k=knownIn(i),d=passed(i);return `<button class="unit ${i===ci?'now':''} ${d?'done':''}" data-ch="${i}"><div class="n">${c.n}</div><div><b>${esc(c.title)}</b><span>${wordsN(c.words.length)}${S.tests[i]!=null?' · проверка '+S.tests[i]+'/10':''}</span></div><div class="pr">${d?'✓ ':''}${k}/${c.words.length}</div></button>`}).join('')}
+  <div class="school"><small>ШКОЛА NATIJA</small><b>Хотите учить арабский с преподавателем?</b><p>Школа арабского языка для сестёр. Загляните в канал или напишите менеджеру.</p><div class="row"><a href="https://t.me/markaz_natija" target="_blank" rel="noopener">Канал школы</a><a class="l" href="https://t.me/natijameneger" target="_blank" rel="noopener">Написать</a></div></div>
   <p class="note" style="margin-bottom:10px">Прогресс сохраняется в этом телефоне</p>`;
 }
 
@@ -515,6 +530,7 @@ function vProgress(){
   <button class="big2" data-act="share">Отправить прогресс куратору <i>↗</i></button>
   <div class="sec"><h3>По главам</h3><span>${np} из 16</span></div>
   ${CH.map((c,i)=>{const kn=knownIn(i);return `<div class="pr2"><div class="t">${c.n} · ${esc(c.title)}<span>${kn}/${c.words.length}</span></div><div class="pbar"><i style="width:${kn/c.words.length*100}%;${passed(i)?'background:#22A06B':''}"></i></div></div>`}).join('')}
+  <div class="school"><small>ШКОЛА NATIJA</small><b>Хотите учить арабский с преподавателем?</b><p>Школа арабского языка для сестёр. Загляните в канал или напишите менеджеру.</p><div class="row"><a href="https://t.me/markaz_natija" target="_blank" rel="noopener">Канал школы</a><a class="l" href="https://t.me/natijameneger" target="_blank" rel="noopener">Написать</a></div></div>
   <button class="ghost" data-act="rename" style="margin-top:16px">Изменить имя</button>
   <p class="note" style="margin-bottom:10px">Прогресс хранится в этом телефоне и браузере</p>`;
 }
@@ -576,5 +592,6 @@ document.addEventListener('click',e=>{
 render(S.name?'home':'name');
 }
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>
